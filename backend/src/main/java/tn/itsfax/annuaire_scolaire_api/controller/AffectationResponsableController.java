@@ -1,7 +1,7 @@
 
 package tn.itsfax.annuaire_scolaire_api.controller;
 
-import java.time.LocalDate;
+
 import java.util.List;
 
 import jakarta.validation.Valid;
@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import tn.itsfax.annuaire_scolaire_api.dto.request.AffectationResponsableRequest;
+import tn.itsfax.annuaire_scolaire_api.dto.request.CloturerAffectationRequest;
 import tn.itsfax.annuaire_scolaire_api.dto.response.AffectationResponsableResponse;
 import tn.itsfax.annuaire_scolaire_api.service.AffectationResponsableService;
 
@@ -97,10 +98,10 @@ public class AffectationResponsableController {
     @PatchMapping("/{id}/cloturer")
     public ResponseEntity<AffectationResponsableResponse> cloturer(
             @PathVariable Long id,
-            @RequestBody LocalDate dateFin) {
+            @Valid @RequestBody CloturerAffectationRequest request) {
 
         AffectationResponsableResponse response =
-                service.cloturer(id, dateFin);
+                service.cloturer(id, request.dateFin());
 
         return ResponseEntity.ok(response);
     }
